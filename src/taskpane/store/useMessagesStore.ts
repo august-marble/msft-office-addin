@@ -24,9 +24,33 @@ export const useMessagesStore = create<MessagesStore>((set) => ({
   streamingMessageId: null,
 
   addMessage: (message) =>
-    set((state) => ({
-      messages: [...state.messages, message],
-    })),
+    set((state) => {
+      // Check for duplicates - skip if message with same ID already exists
+      // or if it's a user message with matching content from the same session
+      // (to handle optimistic updates + server echo)
+      const isDuplicate = state.messages.some((m) => {
+        if (m.id === message.id) return true
+        // For user messages, check if we already have an optimistic version
+        if (
+          message.type === 'user' &&
+          m.type === 'user' &&
+          m.sessionId === message.sessionId &&
+          m.content === message.content &&
+          m.isOptimistic
+        ) {
+          return true
+        }
+        return false
+      })
+
+      if (isDuplicate) {
+        return state
+      }
+
+      return {
+        messages: [...state.messages, message],
+      }
+    }),
 
   updateMessage: (id, updates) =>
     set((state) => ({

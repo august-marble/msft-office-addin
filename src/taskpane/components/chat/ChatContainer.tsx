@@ -124,10 +124,16 @@ export default function ChatContainer() {
    * Send message via real API (socket)
    */
   const sendViaSocket = useCallback(async (content: string, sessionId: string) => {
-    // Send via socket - user message will come back via 'new-message' event
+    // Add optimistic user message immediately for instant feedback
+    const userMessage = createUserMessage(content)
+    userMessage.sessionId = sessionId
+    userMessage.isOptimistic = true
+    addMessage(userMessage)
+
+    // Send via socket - server will echo back but we'll deduplicate
     // AI response will stream via 'ai-message-*' events
     sendSocketMessage(sessionId, content, 'You', 'Y')
-  }, [sendSocketMessage])
+  }, [sendSocketMessage, createUserMessage, addMessage])
 
   /**
    * Send message via mock (fallback for development)

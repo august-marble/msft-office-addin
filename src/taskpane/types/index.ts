@@ -33,6 +33,7 @@ export interface Message {
   isProcessingReferences?: boolean
   references?: ReferencesData | null
   feedback?: MessageFeedback[]
+  isOptimistic?: boolean // For optimistic UI updates before server confirmation
 }
 
 // Session Types
