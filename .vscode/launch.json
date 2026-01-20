@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Excel Desktop (Edge Chromium)",
+      "type": "msedge",
+      "request": "attach",
+      "useWebView": true,
+      "port": 9229,
+      "timeout": 600000,
+      "webRoot": "${workspaceRoot}",
+      "preLaunchTask": "Debug: Excel Desktop"
+    },
+    {
+      "name": "Excel Online (Edge Chromium)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "https://www.office.com/launch/excel",
+      "webRoot": "${workspaceRoot}",
+      "preLaunchTask": "npm: dev-server"
+    }
+  ]
+}

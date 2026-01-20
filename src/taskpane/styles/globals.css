@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles for Office Add-in */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Marble component styles */
+@layer components {
+  .marble-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-4;
+  }
+
+  .marble-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md text-sm
+           focus:outline-none focus:ring-2 focus:ring-marble-primary focus:border-transparent
+           placeholder:text-gray-400;
+  }
+
+  .marble-btn {
+    @apply px-4 py-2 rounded-md font-medium text-sm transition-colors
+           focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .marble-btn-primary {
+    @apply marble-btn bg-marble-primary text-white
+           hover:bg-marble-primary-hover focus:ring-marble-primary;
+  }
+
+  .marble-btn-secondary {
+    @apply marble-btn bg-gray-100 text-gray-700
+           hover:bg-gray-200 focus:ring-gray-500;
+  }
+
+  .marble-btn-ghost {
+    @apply marble-btn bg-transparent text-gray-600
+           hover:bg-gray-100 focus:ring-gray-500;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
